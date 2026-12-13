@@ -1,5 +1,7 @@
 # FinTrack
 
+![Account Creation Page](images/Account_creation_page.png)
+
 A full-stack personal finance management application built with Spring Boot and React. Track transactions, manage budgets, monitor recurring payments, generate financial reports, and store receipts/invoices.
 
 ## Tech Stack
