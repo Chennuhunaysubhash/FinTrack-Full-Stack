@@ -1,0 +1,53 @@
+/* Profile page specific styles - minimal, uses layout.css */
+
+.success-banner {
+  background-color: var(--color-success-soft);
+  border: 1px solid var(--color-income);
+  color: var(--color-income);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: var(--space-4);
+}
+
+.field-hint {
+  font-size: var(--font-size-helper);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+.security-item,
+.danger-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  flex-wrap: wrap;
+}
+
+.security-info h4,
+.danger-info h4 {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1);
+}
+
+.security-info p,
+.danger-info p {
+  font-size: var(--font-size-helper);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .security-item,
+  .danger-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .security-item .btn,
+  .danger-item .btn {
+    width: 100%;
+  }
+}

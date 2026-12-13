@@ -1,0 +1,87 @@
+:root {
+  /* Color palette */
+  --color-sidebar: #101827;
+  --color-sidebar-hover: #1B2A3D;
+  --color-primary: #16A36A;
+  --color-primary-hover: #128455;
+  --color-primary-soft: #E8F7EF;
+  --color-page: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-text: #172033;
+  --color-text-muted: #667085;
+  --color-border: #E4E7EC;
+  --color-income: #16A36A;
+  --color-expense: #E05252;
+  --color-warning: #F59E0B;
+  --color-info: #3B82F6;
+  --color-success-soft: #E8F7EF;
+  --color-danger-soft: #FDECEC;
+  --color-warning-soft: #FFF5DF;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 4px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-size-root: 16px;
+  --font-size-page-title: 28px;
+  --font-size-section-title: 18px;
+  --font-size-card-metric: 24px;
+  --font-size-body: 16px;
+  --font-size-table: 14px;
+  --font-size-helper: 12px;
+
+  /* Borders */
+  --border-width: 1px;
+  --border-radius: 12px;
+  --border-radius-sm: 8px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -1px rgb(0 0 0 / 0.06);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+
+  /* Layout */
+  --sidebar-width: 200px;
+  --sidebar-collapsed-width: 64px;
+  --navbar-height: 64px;
+  --max-content-width: 1440px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-sidebar: #0f172a;
+    --color-sidebar-hover: #1e293b;
+    --color-page: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #f8fafc;
+    --color-text-muted: #94a3b8;
+    --color-border: #334155;
+    --color-primary: #22c55e;
+    --color-primary-hover: #16a34a;
+    --color-primary-soft: #064e3b;
+    --color-income: #22c55e;
+    --color-expense: #ef4444;
+    --color-warning: #f59e0b;
+    --color-info: #3b82f6;
+    --color-success-soft: #064e3b;
+    --color-danger-soft: #7f1d1d;
+    --color-warning-soft: #713f12;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -1px rgb(0 0 0 / 0.3);
+  }
+}
