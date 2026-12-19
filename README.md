@@ -6,6 +6,10 @@
 
 FinTrack is a full-stack personal finance application for recording income and expenses, tracking budgets and recurring payments, reviewing financial trends, and managing transaction documents.
 
+<p align="center">
+  <a href="https://github.com/Chennuhunaysubhash/FinTrack-Full-Stack"><strong>Click here to explore the source code and implementation logic</strong></a>
+</p>
+
 ## Features
 
 ### Dashboard and financial visualizations
