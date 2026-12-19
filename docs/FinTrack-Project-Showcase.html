@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinTrack | Project Showcase</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #64748b;
+      --green: #15996a;
+      --green-dark: #0e7652;
+      --pale: #eff8f4;
+      --line: #dce5e8;
+      --surface: #f7f9fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.45;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 5mm; font-size: 29pt; line-height: 1.08; }
+    h2 { margin-bottom: 2mm; font-size: 19pt; }
+    h3 { margin-bottom: 1.5mm; font-size: 11pt; }
+    p { margin-bottom: 3mm; }
+    a { color: var(--green-dark); text-decoration: none; }
+    ul, ol { margin: 1.5mm 0 0; padding-left: 5mm; }
+    li { margin-bottom: 1.2mm; }
+
+    .page {
+      position: relative;
+      width: 297mm;
+      height: 210mm;
+      padding: 12mm 15mm 11mm;
+      overflow: hidden;
+      page-break-after: always;
+      background: #fff;
+    }
+
+    .page:last-child { page-break-after: auto; }
+    .eyebrow {
+      margin-bottom: 2mm;
+      color: var(--green-dark);
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 1.3pt;
+      text-transform: uppercase;
+    }
+
+    .subtitle { color: var(--muted); font-size: 12pt; }
+    .rule { height: 1px; margin: 4mm 0; background: var(--line); }
+    .accent { color: var(--green-dark); }
+    .muted { color: var(--muted); }
+    .small { font-size: 8.5pt; }
+    .tiny { font-size: 7.5pt; }
+    .strong { font-weight: 700; }
+
+    .cover-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 5mm;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      color: var(--ink);
+      font-size: 13pt;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 10mm;
+      height: 10mm;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 12pt;
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 2mm; margin: 3mm 0; }
+    .pill {
+      padding: 1.4mm 3mm;
+      border: 1px solid #cfe7dc;
+      border-radius: 20px;
+      background: var(--pale);
+      color: var(--green-dark);
+      font-size: 8pt;
+      font-weight: 600;
+    }
+
+    .cover-copy { max-width: 245mm; }
+    .cover-image {
+      display: block;
+      width: 100%;
+      max-height: 107mm;
+      margin: 4mm auto 3mm;
+      border: 1px solid var(--line);
+      border-radius: 3mm;
+      object-fit: contain;
+      object-position: center;
+      background: var(--surface);
+    }
+
+    .cover-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8mm;
+      margin-top: 3mm;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+    .card {
+      padding: 4mm;
+      border: 1px solid var(--line);
+      border-radius: 2.5mm;
+      background: #fff;
+    }
+
+    .card.soft { background: var(--surface); }
+    .card.green { border-color: #cfe7dc; background: var(--pale); }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+    .card h3 { color: var(--green-dark); }
+
+    .architecture {
+      display: block;
+      width: 100%;
+      height: 71mm;
+      margin: 3mm 0 4mm;
+      border: 1px solid var(--line);
+      border-radius: 2.5mm;
+      background: var(--surface);
+    }
+
+    .stack-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+    .stack-grid .card { min-height: 29mm; }
+    .stack-grid ul { font-size: 8.5pt; }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.6pt;
+    }
+
+    .table th, .table td {
+      padding: 2.2mm 2.5mm;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th { background: var(--pale); color: var(--green-dark); }
+    .columns { columns: 2; column-gap: 8mm; }
+    .columns section { break-inside: avoid; margin-bottom: 4mm; }
+    .callout {
+      padding: 3mm 4mm;
+      border-left: 3px solid var(--green);
+      background: var(--pale);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3mm;
+      margin: 4mm 0;
+    }
+
+    .flow-step {
+      position: relative;
+      min-height: 30mm;
+      padding: 3mm;
+      border: 1px solid var(--line);
+      border-radius: 2mm;
+      background: var(--surface);
+    }
+
+    .flow-step b {
+      display: block;
+      margin-bottom: 1.5mm;
+      color: var(--green-dark);
+    }
+
+    .screenshot-title { margin-bottom: 1mm; }
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm 5mm;
+      margin-top: 4mm;
+    }
+
+    figure.shot {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      margin: 0;
+      padding: 2mm;
+      border: 1px solid var(--line);
+      border-radius: 2mm;
+      background: var(--surface);
+      break-inside: avoid;
+    }
+
+    figure.shot img {
+      display: block;
+      width: 100%;
+      height: 57mm;
+      border-radius: 1mm;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    figure.shot figcaption {
+      width: 100%;
+      padding: 1.5mm 1mm 0;
+      color: var(--muted);
+      font-size: 8pt;
+      text-align: center;
+    }
+
+    .screenshot-grid.three { grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+    .screenshot-grid.three figure.shot img { height: 42mm; }
+    .screenshot-grid.three figure.shot figcaption { font-size: 7.5pt; }
+
+    .closing-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm 5mm;
+      margin-top: 2mm;
+    }
+
+    .footer {
+      position: absolute;
+      right: 15mm;
+      bottom: 5mm;
+      left: 15mm;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 2mm;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 7pt;
+    }
+
+    .page-number { color: var(--green-dark); font-weight: 700; }
+    .no-break { break-inside: avoid; }
+
+    @media screen {
+      body { background: #e8edf1; }
+      .page {
+        margin: 8mm auto;
+        box-shadow: 0 2mm 8mm rgba(20, 35, 50, .13);
+      }
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      html, body { width: 297mm; height: auto; background: #fff; }
+      .page { margin: 0; box-shadow: none; }
+      a { color: var(--green-dark); }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="cover-top">
+      <div class="brand"><span class="brand-mark">F</span><span>FinTrack</span></div>
+      <div class="eyebrow">Full-stack project showcase</div>
+    </div>
+    <div class="cover-copy">
+      <div class="eyebrow">Personal finance management</div>
+      <h1>From financial records<br>to useful insight.</h1>
+      <p class="subtitle">A full-stack application for tracking transactions, managing budgets, automating recurring payments, and understanding personal cash flow.</p>
+      <div class="pill-row">
+        <span class="pill">Java 21</span><span class="pill">Spring Boot</span>
+        <span class="pill">MongoDB</span><span class="pill">React 19</span>
+        <span class="pill">REST APIs</span><span class="pill">JWT security</span>
+      </div>
+    </div>
+    <img class="cover-image" src="../images/dashboard-1.png" alt="FinTrack dashboard showing income and expense summaries and charts">
+    <div class="cover-bottom">
+      <p class="small"><strong>Project focus:</strong> secure API design, data modeling, financial reporting, scheduled processing, and a responsive React experience.</p>
+      <p class="small strong"><a href="https://github.com/Chennuhunaysubhash/FinTrack-Full-Stack">Explore the source code and implementation</a></p>
+    </div>
+    <div class="footer"><span>FinTrack | Project Showcase</span><span class="page-number">01</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">01 / System design</div>
+    <h2>One application, clearly separated layers</h2>
+    <p class="muted">The React client communicates with a stateless Spring REST API. Domain services encapsulate business operations, while MongoDB stores user, finance, and file metadata.</p>
+    <svg class="architecture" viewBox="0 0 1100 270" role="img" aria-label="Architecture diagram from React frontend through Axios to Spring Boot services, MongoDB, and GridFS">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#15996a"></path>
+        </marker>
+      </defs>
+      <rect x="28" y="58" width="190" height="132" rx="14" fill="#eff8f4" stroke="#15996a" stroke-width="2"></rect>
+      <text x="123" y="91" text-anchor="middle" font-size="20" font-weight="700" fill="#172033">React 19 + Vite</text>
+      <text x="123" y="123" text-anchor="middle" font-size="14" fill="#475569">Pages • Router • Context</text>
+      <text x="123" y="148" text-anchor="middle" font-size="14" fill="#475569">Axios • Recharts • CSS</text>
+
+      <rect x="278" y="58" width="166" height="132" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+      <text x="361" y="93" text-anchor="middle" font-size="19" font-weight="700" fill="#172033">HTTP / JSON</text>
+      <text x="361" y="124" text-anchor="middle" font-size="14" fill="#475569">Feature API modules</text>
+      <text x="361" y="149" text-anchor="middle" font-size="14" fill="#475569">Bearer access token</text>
+
+      <rect x="504" y="38" width="280" height="172" rx="14" fill="#eff8f4" stroke="#15996a" stroke-width="2"></rect>
+      <text x="644" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#172033">Spring Boot REST API</text>
+      <text x="644" y="108" text-anchor="middle" font-size="14" fill="#475569">Security filters • Controllers</text>
+      <text x="644" y="135" text-anchor="middle" font-size="14" fill="#475569">Services • Validation • DTOs</text>
+      <text x="644" y="162" text-anchor="middle" font-size="14" fill="#475569">Reports • Scheduler • Aspects</text>
+
+      <rect x="849" y="49" width="218" height="76" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+      <text x="958" y="81" text-anchor="middle" font-size="18" font-weight="700" fill="#172033">MongoDB</text>
+      <text x="958" y="105" text-anchor="middle" font-size="13" fill="#475569">Users • Transactions • Budgets</text>
+
+      <rect x="849" y="144" width="218" height="66" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+      <text x="958" y="173" text-anchor="middle" font-size="18" font-weight="700" fill="#172033">GridFS</text>
+      <text x="958" y="195" text-anchor="middle" font-size="13" fill="#475569">Uploaded file content</text>
+
+      <line x1="220" y1="124" x2="268" y2="124" stroke="#15996a" stroke-width="3" marker-end="url(#arrow)"></line>
+      <line x1="446" y1="124" x2="494" y2="124" stroke="#15996a" stroke-width="3" marker-end="url(#arrow)"></line>
+      <line x1="784" y1="95" x2="839" y2="87" stroke="#15996a" stroke-width="3" marker-end="url(#arrow)"></line>
+      <line x1="784" y1="158" x2="839" y2="177" stroke="#15996a" stroke-width="3" marker-end="url(#arrow)"></line>
+    </svg>
+
+    <div class="stack-grid">
+      <article class="card">
+        <h3>Backend</h3>
+        <ul><li>Java 21 and Spring Boot 4.2</li><li>Spring Web MVC and Spring Data MongoDB</li><li>Spring Security, JJWT, Bean Validation</li><li>MongoDB GridFS for document uploads</li></ul>
+      </article>
+      <article class="card">
+        <h3>Frontend</h3>
+        <ul><li>React 19 and Vite 8</li><li>React Router 7 and React Context</li><li>Axios API client and Recharts</li><li>Lucide icons and custom CSS design system</li></ul>
+      </article>
+      <article class="card">
+        <h3>Reporting and quality</h3>
+        <ul><li>iText 7 and Apache Commons CSV</li><li>Springdoc OpenAPI / Swagger UI</li><li>AspectJ, Maven, JUnit 5, and Mockito</li><li>Postman for API exploration/testing</li></ul>
+      </article>
+    </div>
+    <div class="footer"><span>FinTrack | Architecture and technology</span><span class="page-number">02</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">02 / Backend engineering</div>
+    <h2>Domain-focused Spring Boot backend</h2>
+    <p class="muted">The backend follows a layered pattern: REST controllers accept and validate requests, services implement use cases, repositories access MongoDB, and DTOs keep API contracts separate from stored documents.</p>
+    <div class="grid-2">
+      <article class="card soft">
+        <h3>Domain modules</h3>
+        <table class="table">
+          <tr><th>Area</th><th>Responsibilities</th></tr>
+          <tr><td>Auth &amp; users</td><td>Registration, login, refresh/logout, profile, password changes, account operations</td></tr>
+          <tr><td>Transactions &amp; categories</td><td>User-owned income/expense records, search/filter, personal and system categories</td></tr>
+          <tr><td>Budgets</td><td>Period/category limits, utilization calculations, summaries and alerts</td></tr>
+          <tr><td>Recurring</td><td>Schedules, pause/resume, occurrence records, generated expense transactions</td></tr>
+          <tr><td>Dashboard &amp; reports</td><td>Financial summaries, trends, category totals, PDF and CSV exports</td></tr>
+          <tr><td>Files &amp; currency</td><td>GridFS document management, exchange-rate lookup and conversion</td></tr>
+        </table>
+      </article>
+      <div>
+        <article class="card green">
+          <h3>Security and data ownership</h3>
+          <ul>
+            <li>Stateless Spring Security request handling with JWT authentication filters.</li>
+            <li>Access and refresh token operations; BCrypt password hashing.</li>
+            <li>Services verify user ownership for personal transactions, budgets, and files.</li>
+            <li>Rate limiting, CORS configuration, and security headers are configured.</li>
+          </ul>
+          <p class="tiny muted">Access control is based on authentication and ownership of user data; fine-grained role permissions are not part of the current authorization model.</p>
+        </article>
+        <article class="card" style="margin-top:3mm">
+          <h3>Cross-cutting implementation</h3>
+          <ul>
+            <li>Custom Bean Validation annotations for amounts, currencies, and transaction types.</li>
+            <li>AspectJ annotations/aspects for logging, audit records, and execution-time monitoring.</li>
+            <li>Springdoc OpenAPI provides endpoint documentation and a Swagger UI.</li>
+            <li>MongoDB GridFS stores file bytes; metadata stays queryable in a separate collection.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+    <div class="callout small" style="margin-top:4mm"><strong>Engineering focus:</strong> user-scoped operations, explicit request/response DTOs, reusable validation, and separate services for domain workflows.</div>
+    <div class="footer"><span>FinTrack | Backend implementation</span><span class="page-number">03</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">03 / Frontend engineering</div>
+    <h2>React application connected to the API</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Application structure</h3>
+        <ul>
+          <li><strong>React Router</strong> maps login/register pages and protected finance screens.</li>
+          <li><strong>AuthContext</strong> provides login, registration, logout, and loading state.</li>
+          <li><strong>ProtectedRoute</strong> gates the signed-in application layout.</li>
+          <li><strong>Feature API modules</strong> group Axios calls for transactions, dashboard, budgets, reports, files, and other domains.</li>
+          <li><strong>React hooks and local state</strong> manage page data, forms, filters, and loading/error states.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Dashboard visualization flow</h3>
+        <ol>
+          <li>Period selection supplies month/date parameters.</li>
+          <li>Axios requests dashboard summaries and lists concurrently.</li>
+          <li>Spring services calculate monthly totals, category expense totals, budget usage, and recent transactions.</li>
+          <li>React stores responses in state and Recharts renders bars, a pie chart, and cash-flow lines.</li>
+          <li>A custom tooltip and INR formatters show values; empty and error states cover missing data.</li>
+        </ol>
+      </article>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><b>1. User action</b><span class="small">Create a transaction or change a filter.</span></div>
+      <div class="flow-step"><b>2. API client</b><span class="small">Feature module sends an Axios request.</span></div>
+      <div class="flow-step"><b>3. Security</b><span class="small">JWT filter resolves the authenticated user.</span></div>
+      <div class="flow-step"><b>4. Domain service</b><span class="small">Validate, apply business rules, and access repositories.</span></div>
+      <div class="flow-step"><b>5. UI update</b><span class="small">Return an API response and refresh the view.</span></div>
+    </div>
+    <div class="grid-3">
+      <article class="card green"><h3>Navigation</h3><p class="small">Dashboard, transactions, categories, budgets, recurring payments, currency, reports, files, and profile.</p></article>
+      <article class="card green"><h3>Visual analytics</h3><p class="small">Recharts bar, pie, and line charts; responsive chart containers and custom financial tooltips.</p></article>
+      <article class="card green"><h3>Interface details</h3><p class="small">Custom CSS variables, shared layout, responsive navigation, and inline loading/error/empty states.</p></article>
+    </div>
+    <div class="footer"><span>FinTrack | Frontend and API integration</span><span class="page-number">04</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">04 / Feature coverage</div>
+    <h2>Built around everyday finance workflows</h2>
+    <table class="table">
+      <tr><th>Feature</th><th>What users can do</th><th>Implementation detail</th></tr>
+      <tr><td><strong>Transactions</strong></td><td>Create/update/delete income and expenses; search descriptions; paginate and filter.</td><td>REST CRUD endpoints, validation, user ownership checks, MongoDB documents.</td></tr>
+      <tr><td><strong>Dashboard</strong></td><td>Review income, expenses, net cash flow, savings rate, category breakdown, budget status, and recent items.</td><td>Dedicated summary/trend endpoints and Recharts visualizations.</td></tr>
+      <tr><td><strong>Categories &amp; budgets</strong></td><td>Organize spending, set period limits, and see utilization/alerts.</td><td>Custom/system categories; status thresholds at 80%, 90%, and 100%.</td></tr>
+      <tr><td><strong>Recurring payments</strong></td><td>Set frequency and next due date; edit, pause, or resume a schedule.</td><td>Daily scheduler creates an expense, records an occurrence, and advances the next date.</td></tr>
+      <tr><td><strong>Currency</strong></td><td>View exchange rates and convert supported currencies.</td><td>Rates are seeded from a resource file into MongoDB when the collection is empty.</td></tr>
+      <tr><td><strong>Reports</strong></td><td>Download date-range, monthly, and yearly PDF/CSV reports.</td><td>iText PDF layouts and Apache Commons CSV export.</td></tr>
+      <tr><td><strong>Files</strong></td><td>Upload, list, download, and delete receipt/invoice files linked to transactions.</td><td>GridFS content storage; file-type and 10 MB size checks.</td></tr>
+      <tr><td><strong>Profile</strong></td><td>Manage name, currency, timezone, password, and account settings.</td><td>Protected user APIs and profile settings UI.</td></tr>
+    </table>
+    <div class="grid-2" style="margin-top:4mm">
+      <article class="card soft">
+        <h3>Reporting output</h3>
+        <p class="small">Reports summarize income, expenses, net cash flow, savings rate, expense categories, and transaction detail for a requested period. CSV is intended for spreadsheet use.</p>
+      </article>
+      <article class="card soft">
+        <h3>File handling</h3>
+        <p class="small">Uploads accept PDF, JPEG, PNG, GIF, WebP, and plain text up to 10 MB. The backend checks transaction ownership before linking an attachment.</p>
+      </article>
+    </div>
+    <div class="footer"><span>FinTrack | User-facing capabilities</span><span class="page-number">05</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">05 / Product screenshots</div>
+    <h2 class="screenshot-title">Dashboard and transaction management</h2>
+    <p class="small muted">Illustrative application screens using synthetic demo data.</p>
+    <div class="screenshot-grid">
+      <figure class="shot"><img src="../images/dashboard-1.png" alt="Dashboard overview with summary cards and charts"><figcaption>Dashboard: summary cards and income/category charts</figcaption></figure>
+      <figure class="shot"><img src="../images/dashboard-2.png" alt="Dashboard cash flow chart and recent transaction table"><figcaption>Dashboard: cash-flow trend and recent transaction details</figcaption></figure>
+      <figure class="shot"><img src="../images/transactions.png" alt="Transaction listing with filters and actions"><figcaption>Transactions: search, filters, paginated list, and actions</figcaption></figure>
+      <figure class="shot"><img src="../images/reports.png" alt="Report types and date range selection"><figcaption>Reports: custom, monthly, and yearly export options</figcaption></figure>
+    </div>
+    <div class="footer"><span>FinTrack | Screenshots</span><span class="page-number">06</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">06 / Product screenshots</div>
+    <h2 class="screenshot-title">Categories and budgets</h2>
+    <p class="small muted">Set up categories and monitor budgets with a clear view of current utilization.</p>
+    <div class="screenshot-grid">
+      <figure class="shot"><img src="../images/categories.png" alt="System categories list"><figcaption>Built-in categories</figcaption></figure>
+      <figure class="shot"><img src="../images/user-categories.png" alt="Custom categories list"><figcaption>Personal categories</figcaption></figure>
+      <figure class="shot"><img src="../images/edit_categories.png" alt="Edit category dialog"><figcaption>Category editing</figcaption></figure>
+      <figure class="shot"><img src="../images/Budgets.png" alt="Budget overview and progress"><figcaption>Budget overview and utilization</figcaption></figure>
+    </div>
+    <div class="footer"><span>FinTrack | Screenshots</span><span class="page-number">07</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">07 / Product screenshots</div>
+    <h2 class="screenshot-title">Budget planning and recurring payments</h2>
+    <p class="small muted">Create and maintain spending limits and scheduled payment definitions.</p>
+    <div class="screenshot-grid">
+      <figure class="shot"><img src="../images/add_budget.png" alt="Add budget form"><figcaption>Create a category budget</figcaption></figure>
+      <figure class="shot"><img src="../images/edit_budgets.png" alt="Edit budget form"><figcaption>Edit a budget</figcaption></figure>
+      <figure class="shot"><img src="../images/recurring-payments.png" alt="Recurring payments list"><figcaption>Recurring payment schedules</figcaption></figure>
+      <figure class="shot"><img src="../images/add_recurring_payments.png" alt="Add recurring payment form"><figcaption>Create a recurring payment</figcaption></figure>
+    </div>
+    <div class="footer"><span>FinTrack | Screenshots</span><span class="page-number">08</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">08 / Product screenshots</div>
+    <h2 class="screenshot-title">Payment editing, currency, reports, and files</h2>
+    <p class="small muted">Additional screens for recurring-payment maintenance and the application's financial tools.</p>
+    <div class="screenshot-grid">
+      <figure class="shot"><img src="../images/edit_recurring_payments.png" alt="Edit recurring payment dialog"><figcaption>Edit a recurring payment</figcaption></figure>
+      <figure class="shot"><img src="../images/Currency.png" alt="Currency converter with exchange-rate table"><figcaption>Currency converter and rates</figcaption></figure>
+      <figure class="shot"><img src="../images/monthly-custom-year-reports.png" alt="Monthly, custom, and yearly reporting controls"><figcaption>Report period selection</figcaption></figure>
+      <figure class="shot"><img src="../images/files.png" alt="Files upload area and stored documents list"><figcaption>Document upload and file management</figcaption></figure>
+    </div>
+    <div class="footer"><span>FinTrack | Screenshots</span><span class="page-number">09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">09 / Product screenshots</div>
+    <h2 class="screenshot-title">Account, authentication, and mobile experience</h2>
+    <p class="small muted">Screenshots are included as interface examples; the financial records shown are synthetic demo data.</p>
+    <div class="screenshot-grid">
+      <figure class="shot"><img src="../images/profiles.png" alt="Profile and account settings page"><figcaption>Profile and account settings</figcaption></figure>
+      <figure class="shot"><img src="../images/login.png" alt="Login page"><figcaption>Sign in</figcaption></figure>
+      <figure class="shot"><img src="../images/register.png" alt="Registration page"><figcaption>Create an account</figcaption></figure>
+      <figure class="shot"><img src="../images/mobile_view.png" alt="FinTrack dashboard in mobile viewport"><figcaption>Mobile dashboard and navigation</figcaption></figure>
+    </div>
+    <div class="footer"><span>FinTrack | Screenshots</span><span class="page-number">10</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">10 / Development and verification</div>
+    <h2>Build, test, and explore</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Backend</h3>
+        <p class="small">Run from the <code>fintrack</code> directory:</p>
+        <pre class="small">.\mvnw.cmd spring-boot:run
+.\mvnw.cmd test
+.\mvnw.cmd clean package</pre>
+        <p class="small">The backend uses MongoDB. Configure <code>MONGODB_URI</code>, <code>MONGODB_DATABASE</code>, and a strong <code>JWT_SECRET</code> in the environment.</p>
+      </article>
+      <article class="card">
+        <h3>Frontend</h3>
+        <p class="small">Run from <code>fintrack-frontend</code>:</p>
+        <pre class="small">npm install
+npm run dev
+npm run build
+npm run lint</pre>
+        <p class="small">Set <code>VITE_API_BASE_URL</code> to point the client at a non-default backend URL.</p>
+      </article>
+    </div>
+    <div class="grid-2" style="margin-top:4mm">
+      <article class="card green">
+        <h3>Verification</h3>
+        <p class="small">The backend test suite includes JUnit/Mockito coverage for authentication, JWT behavior, transaction and budget services, dashboard calculations, file operations, currencies, recurring payments, exception handling, and custom validators.</p>
+      </article>
+      <article class="card green">
+        <h3>Implementation highlights</h3>
+        <ul class="small">
+          <li>Connected React pages to documented, domain-oriented REST endpoints.</li>
+          <li>Implemented user-scoped finance data workflows.</li>
+          <li>Built dashboard analytics and chart rendering end to end.</li>
+          <li>Added scheduled recurring-payment transaction generation.</li>
+          <li>Delivered PDF/CSV reports and GridFS-backed file handling.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="rule"></div>
+    <h3>Project links</h3>
+    <div class="closing-links small">
+      <a href="https://github.com/Chennuhunaysubhash/FinTrack-Full-Stack">Source code</a>
+      <a href="https://github.com/Chennuhunaysubhash">GitHub profile</a>
+      <a href="https://chennuhunaysubhash.github.io/my-portfolio1/">Portfolio</a>
+      <a href="https://www.linkedin.com/in/hunaysubhash-chennu">LinkedIn</a>
+      <a href="https://hub.docker.com/u/hunayhub97">Docker Hub</a>
+      <a href="https://leetcode.com/u/Hunaysubhash_Chennu/">LeetCode</a>
+    </div>
+    <p class="tiny muted" style="margin-top:3mm">This showcase describes the current implementation. Exchange rates are loaded from the project resource file; they are not represented as a live external-rate feed.</p>
+    <div class="footer"><span>FinTrack | Development and verification</span><span class="page-number">11</span></div>
+  </section>
+</body>
+</html>

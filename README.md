@@ -10,6 +10,12 @@ FinTrack is a full-stack personal finance application for recording income and e
   <a href="https://github.com/Chennuhunaysubhash/FinTrack-Full-Stack"><strong>Click here to explore the source code and implementation logic</strong></a>
 </p>
 
+<p align="center">
+  <a href="./docs/FinTrack-Project-Showcase.pdf"><strong>Download the LinkedIn-ready project showcase (PDF)</strong></a>
+  ·
+  <a href="./docs/FinTrack-Project-Showcase.html">View the editable HTML source</a>
+</p>
+
 ## Features
 
 ### Dashboard and financial visualizations
