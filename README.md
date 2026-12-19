@@ -369,4 +369,13 @@ npm run format
 npm run preview
 ```
 
-## License
+## Connect
+
+| Platform | Profile |
+|---|---|
+| Docker Hub | [hunayhub97](https://hub.docker.com/u/hunayhub97) |
+| GitHub | [Chennuhunaysubhash](https://github.com/Chennuhunaysubhash) |
+| LeetCode | [Hunaysubhash_Chennu](https://leetcode.com/u/Hunaysubhash_Chennu/) |
+| Portfolio | [chennuhunaysubhash.github.io](https://chennuhunaysubhash.github.io/my-portfolio1/) |
+| LinkedIn | [hunaysubhash-chennu](https://www.linkedin.com/in/hunaysubhash-chennu) |
+| Email | [hunaysubhashchennu@gmail.com](mailto:hunaysubhashchennu@gmail.com) |
