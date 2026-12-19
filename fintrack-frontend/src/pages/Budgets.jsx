@@ -219,7 +219,7 @@ export default function Budgets() {
                 <label className="field-label">Category</label>
                 <select
                   name="categoryId"
-                  value={budget?.categoryId || ''}
+                  defaultValue={budget?.categoryId || ''}
                   className="form-input"
                 >
                   <option value="">Select category</option>

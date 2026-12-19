@@ -1,0 +1,9 @@
+Date,Type,Category,Amount,Currency,Description
+2026-12-01,INCOME,Salary,89000.00,INR,Salary
+2026-12-05,INCOME,Investments,25000.00,INR,Rental Income
+2026-12-02,EXPENSE,Rent,8500.00,INR,PG Rent
+2026-12-07,EXPENSE,EMI,8000.00,INR,EMI
+2026-12-02,EXPENSE,Interest,4500.00,INR,Interest
+2026-12-15,EXPENSE,Utilities,2000.00,INR,Bills
+2026-12-02,EXPENSE,Credit Card Bill,3561.00,INR,credit card bills
+2026-12-18,EXPENSE,Zomato Etc,345.00,INR,food
