@@ -16,6 +16,16 @@ FinTrack is a full-stack personal finance application for recording income and e
   <a href="./docs/FinTrack-Project-Showcase.html">View the editable HTML source</a>
 </p>
 
+## Demo video
+
+Watch a walkthrough of FinTrack's key features — dashboard charts, transactions, budgets, recurring payments, currency conversion, reports, and file uploads:
+
+<p align="center">
+  <video src="https://github.com/user-attachments/assets/e27f348b-2862-4373-855b-45a1b2f8511d" controls width="100%" style="border-radius: 8px;">
+    Your browser does not support the video tag.
+  </video>
+</p>
+
 ## Features
 
 ### Dashboard and financial visualizations
